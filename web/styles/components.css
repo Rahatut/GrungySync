@@ -1,0 +1,9 @@
+.btn{font:600 .9rem Figtree,sans-serif;border:0;border-radius:4px;padding:8px 16px;background:var(--blue);color:var(--bg);cursor:pointer}
+.btn.ghost{background:none;color:var(--muted);padding:6px 8px}.btn.on{color:var(--pink)}.btn.ghost:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,textarea,select{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px;margin-bottom:8px}
+.card{background:var(--panel);border-radius:8px;padding:20px;margin-bottom:20px;overflow-wrap:anywhere}
+.post{position:relative}.avatar{position:absolute;left:-80px;top:0;width:64px;height:64px;border-radius:6px;display:grid;place-items:center;font:700 1.8rem "Libre Baskerville",serif;color:var(--bg)}
+.meta{color:var(--muted);font-size:.85rem;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.meta b{color:var(--text)}
+.body{white-space:pre-wrap}.actions{border-top:1px solid var(--line);padding-top:8px}.error{color:var(--pink)}
+@media(max-width:760px){.avatar{position:static;width:36px;height:36px;font-size:1rem;margin-bottom:8px}}

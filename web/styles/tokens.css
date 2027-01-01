@@ -1,0 +1,3 @@
+:root{color-scheme:dark;--bg:#001935;--panel:#0d2747;--line:#25405f;--text:#eef2f7;--muted:#93a6bf;--blue:#00b8ff;--pink:#ff5a47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:"Libre Baskerville",Georgia,serif;line-height:1.3;margin:0 0 8px}h2{font-size:1.25rem}
