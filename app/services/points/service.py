@@ -1,6 +1,6 @@
 """Deterministic points: fixed values, daily caps, one award per unique key."""
 from datetime import timedelta
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Mapped, mapped_column as col
 from app.core.db import Base, now
 
@@ -19,6 +19,8 @@ def award(db, uid, space_id, reason, ref):
     day = (now() + timedelta(hours=6)).date().isoformat()  # Dhaka day
     key = f"{reason}:{ref}"
     points, cap = RULES[reason]
+    if db.bind.dialect.name == "postgresql":  # one award at a time per user
+        db.execute(text("SELECT pg_advisory_xact_lock(:u)"), {"u": uid})
     used = db.scalar(select(func.count()).select_from(Event).where(
         Event.user_id == uid, Event.reason == reason, Event.day == day))
     if used < cap and not db.get(Event, key):

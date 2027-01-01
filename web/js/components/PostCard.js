@@ -12,7 +12,7 @@ export function PostCard({ post: p, reload }) {
     ${p.title && html`<h2>${p.title}</h2>`}<p class="body">${p.body}</p>
     <div class="actions meta">
       <${Button} kind=${"ghost" + (p.liked ? " on" : "")} aria-pressed=${p.liked} onClick=${() => act(`/posts/${p.id}/like`)}>♥ ${p.likes}<//>
-      <${Button} kind="ghost" onClick=${() => setOpen(!open)}>${p.comments.length} comments<//></div>
+      <${Button} kind="ghost" onClick=${() => setOpen(!open)}>${p.comments.length} ${p.comments.length === 1 ? "comment" : "comments"}<//></div>
     ${open && html`<div>${p.comments.map((c) => html`<p key=${c.id}><b>${c.author}</b> ${c.body}</p>`)}
       <${Form} label="Reply" onSubmit=${(d) => act(`/posts/${p.id}/comments`, d)}><input name="body" placeholder="Add to the conversation" required minlength="2" /><//></div>`}
   <//>`;

@@ -9,11 +9,13 @@ from .service import Comment, Like, Post
 router = APIRouter(prefix="/posts")
 
 class NewPost(BaseModel):
+    model_config = {"str_strip_whitespace": True}
     space_id: int
     title: str = Field("", max_length=100)
     body: str = Field(min_length=10, max_length=3000)
 
 class NewComment(BaseModel):
+    model_config = {"str_strip_whitespace": True}
     body: str = Field(min_length=2, max_length=500)
 
 def visible(db, post_id, uid):

@@ -11,6 +11,7 @@ from .service import Member, Space, mine, require_member
 router = APIRouter(prefix="/spaces")
 
 class NewSpace(BaseModel):
+    model_config = {"str_strip_whitespace": True}
     name: str = Field(min_length=2, max_length=40)
 
 class Join(BaseModel):
